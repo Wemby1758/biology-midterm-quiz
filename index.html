@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251e">
+<title>Biology Midterm Lab</title>
+<style>
+:root{--bg:#f3f6f1;--card:#fff;--ink:#18251f;--muted:#68766d;--green:#176b4b;--lime:#d9f36a;--line:#e2e9e1;--red:#b83d42;--shadow:0 16px 45px #173d2710}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#10251e;color:#fff;padding:25px max(22px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--lime)}.tag{font-size:12px;color:#c3d0c8;border:1px solid #456052;border-radius:99px;padding:6px 10px}
+main{max-width:1080px;margin:38px auto;padding:0 22px 70px}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:stretch;margin-bottom:25px}
+.hero-copy{background:#dff0e4;border-radius:24px;padding:32px}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;color:var(--green)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.03;letter-spacing:-.045em;margin:12px 0}.hero p{color:#52635a;max-width:560px;margin-bottom:0}
+.hero-stat{background:var(--lime);border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between}.hero-stat strong{font-size:46px;line-height:1}.hero-stat small{color:#43502c}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow);margin-bottom:20px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}h2{font-size:20px;margin:0;letter-spacing:-.02em}.muted{color:var(--muted);font-size:14px}
+.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.topic{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px;text-align:left;cursor:pointer;transition:.15s;color:var(--ink)}.topic:hover,.topic.active{border-color:var(--green);background:#edf7ef}.topic b{display:block;font-size:13px}.topic small{color:var(--muted);font-size:11px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;background:var(--green);color:#fff}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:#edf2ed;color:#244332}.btn:disabled{opacity:.45;cursor:not-allowed}
+.quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:13px}.progress{height:8px;background:#edf1ed;border-radius:99px;overflow:hidden;margin:12px 0 22px}.progress>div{height:100%;background:var(--green);width:0;transition:width .2s}
+.question{font-size:22px;line-height:1.3;font-weight:750;letter-spacing:-.02em;margin:0 0 20px}.answers{display:grid;gap:10px}.answer{width:100%;border:1px solid var(--line);background:white;border-radius:13px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;gap:12px;align-items:flex-start}.answer:hover:not(:disabled){border-color:#76a88b;background:#f7fbf7}.letter{width:27px;height:27px;border-radius:8px;background:#eff3ef;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}.answer.correct{border-color:#31966a;background:#eaf7ef}.answer.wrong{border-color:#d66a6a;background:#fff0f0}.answer:disabled{cursor:default}
+.feedback{margin-top:16px;padding:15px;border-radius:13px;background:#f0f5f0;border:1px solid var(--line)}.feedback.good{background:#eaf7ef;border-color:#b9e0c8}.feedback.bad{background:#fff1f0;border-color:#efc5c2}.feedback strong{display:block;margin-bottom:4px}
+.hidden{display:none!important}.result-score{font-size:56px;font-weight:850;letter-spacing:-.06em;color:var(--green)}.review-item{padding:15px 0;border-bottom:1px solid var(--line)}.review-item:last-child{border:0}.review-item p{margin:5px 0;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.topics{grid-template-columns:repeat(2,1fr)}.hero-copy{padding:25px}.panel{padding:18px}main{margin-top:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand">BIOLOGY <span>/ MIDTERM LAB</span></div><div class="tag">STUDY • PRACTICE • IMPROVE</div></header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">Your exam prep starts here</div><h1>Know the science.<br>Own the midterm.</h1><p>Practice every topic from your biology review. Get instant explanations, track your score, and revisit the questions you miss.</p></div>
+ <div class="hero-stat"><small>YOUR STUDY SET</small><strong>11</strong><div>core biology topics<br><small>One complete midterm review</small></div></div>
+</section>
+<section class="panel" id="setup">
+ <div class="panel-head"><div><h2>Choose what to practice</h2><div class="muted">Pick a topic or take the full mixed exam.</div></div></div>
+ <div class="topics" id="topics"></div>
+ <div class="controls" style="margin-top:18px">
+  <button class="btn" id="start">Start topic quiz</button>
+  <button class="btn secondary" id="mixed">Full mixed exam</button>
+  <button class="btn secondary" id="missed" disabled>Review missed (0)</button>
+ </div>
+</section>
+<section class="panel hidden" id="quiz">
+ <div class="quiz-top"><span class="eyebrow" id="quiz-name">QUIZ</span><span class="muted" id="counter">Question 1 of 10</span></div>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="muted" id="q-topic"></div><p class="question" id="question"></p>
+ <div class="answers" id="answers"></div>
+ <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+ <div class="controls" style="justify-content:space-between;margin-top:18px"><button class="btn secondary" id="quit">Exit quiz</button><button class="btn" id="next" disabled>Next question</button></div>
+</section>
+<section class="panel hidden" id="results">
+ <div class="eyebrow">QUIZ COMPLETE</div><h2 id="result-title" style="margin-top:8px">Nice work.</h2><div class="result-score" id="score">0%</div><p class="muted" id="result-detail"></p>
+ <div class="controls"><button class="btn" id="retry">Try again</button><button class="btn secondary" id="result-review">Review answers</button><button class="btn secondary" id="home">Choose another quiz</button></div>
+ <div id="review" class="hidden" style="margin-top:20px"></div>
+</section>
+</main>
+<footer>Biology Midterm Lab • Built for learning. Take your time and read each explanation.</footer>
+<script>
+const bank = [
+{t:"Scientific Method",q:"A student tests whether different amounts of sunlight affect plant growth. What is the independent variable?",a:["The plant's height","The amount of sunlight","The type of ruler","The final data table"],c:1,e:"The independent variable is what the researcher deliberately changes: the amount of sunlight."},
+{t:"Scientific Method",q:"What is the dependent variable in an experiment testing how fertilizer affects plant height?",a:["The fertilizer amount","The plant species","The plant height","The pot size"],c:2,e:"The dependent variable is what is measured. Here, it is plant height."},
+{t:"Scientific Method",q:"Why should an experiment have controlled variables?",a:["To change many factors at once","To make the test fair by keeping other conditions the same","To guarantee the hypothesis is correct","To avoid collecting data"],c:1,e:"Keeping other conditions constant helps show whether the independent variable caused the observed change."},
+{t:"Scientific Method",q:"Which is the best scientific hypothesis?",a:["Plants are interesting","Plants given 8 hours of light will grow taller than plants given 4 hours","Sunlight is good","The experiment will be easy"],c:1,e:"A strong hypothesis is a specific, testable prediction."},
+{t:"Graphing",q:"On a standard graph, where does the independent variable usually go?",a:["Y-axis","Title","X-axis","Legend only"],c:2,e:"The independent variable usually goes on the horizontal x-axis; the dependent variable goes on the y-axis."},
+{t:"Graphing",q:"Which graph is usually best for showing how temperature changes over time?",a:["Line graph","Pie chart","Bar graph only","Venn diagram"],c:0,e:"A line graph shows trends and changes across continuous values such as time."},
+{t:"Graphing",q:"A graph shows that as exercise time increases, heart rate increases. This is what relationship?",a:["Negative correlation","No relationship","Positive correlation","A controlled variable"],c:2,e:"Both variables increase together, which is a positive correlation."},
+{t:"Hypothesis, Theory & Law",q:"What is a scientific theory?",a:["A random guess","A well-supported explanation backed by extensive evidence","A rule that can never be tested","A single observation"],c:1,e:"A theory explains why or how something happens and is supported by a large body of evidence."},
+{t:"Hypothesis, Theory & Law",q:"What does a scientific law generally do?",a:["Describes a consistent pattern in nature","Explains every cause behind a pattern","Starts as an opinion","Proves a hypothesis automatically"],c:0,e:"A law describes what happens under certain conditions; a theory explains why or how."},
+{t:"Hypothesis, Theory & Law",q:"Do scientific theories become laws when enough evidence is collected?",a:["Yes, always","Only in biology","No; theories and laws serve different purposes","Only if scientists vote"],c:2,e:"A theory does not turn into a law. They are different kinds of scientific knowledge."},
+{t:"Biomolecules & Enzymes",q:"Which biomolecule is the body's main quick source of energy?",a:["Carbohydrates","Nucleic acids","Water","Minerals"],c:0,e:"Carbohydrates, such as glucose and starch, are commonly used for quick energy."},
+{t:"Biomolecules & Enzymes",q:"Which biomolecule stores long-term energy and forms much of the cell membrane?",a:["Proteins","Lipids","Carbohydrates","Nucleic acids"],c:1,e:"Lipids store long-term energy; phospholipids are major components of cell membranes."},
+{t:"Biomolecules & Enzymes",q:"What are proteins made from?",a:["Nucleotides","Simple sugars","Amino acids","Fatty acids only"],c:2,e:"Amino acids are the building blocks (monomers) of proteins."},
+{t:"Biomolecules & Enzymes",q:"What is the monomer of nucleic acids such as DNA?",a:["Amino acid","Nucleotide","Monosaccharide","Glycerol"],c:1,e:"Nucleotides join together to form DNA and RNA."},
+{t:"Biomolecules & Enzymes",q:"What do enzymes do in a chemical reaction?",a:["Increase activation energy","Get used up permanently","Lower activation energy and speed up reactions","Change into the product"],c:2,e:"Enzymes are biological catalysts. They lower activation energy and are not used up by the reaction."},
+{t:"Biomolecules & Enzymes",q:"What can happen to an enzyme if its temperature or pH becomes extreme?",a:["It may denature and lose its shape","It becomes DNA","It always works faster","It turns into a lipid"],c:0,e:"Extreme conditions can change an enzyme's shape, including its active site, so it no longer works properly."},
+{t:"Cells & Organelles",q:"Which organelle is the main site of cellular respiration and ATP production?",a:["Nucleus","Mitochondrion","Ribosome","Golgi apparatus"],c:1,e:"Mitochondria carry out most stages of cellular respiration in eukaryotic cells."},
+{t:"Cells & Organelles",q:"Which organelle carries out photosynthesis in plant cells?",a:["Lysosome","Mitochondrion","Chloroplast","Nucleolus"],c:2,e:"Chloroplasts contain chlorophyll and capture light energy for photosynthesis."},
+{t:"Cells & Organelles",q:"What is the function of ribosomes?",a:["Make proteins","Store water","Control what enters the cell","Package lipids"],c:0,e:"Ribosomes build proteins by linking amino acids according to mRNA instructions."},
+{t:"Cells & Organelles",q:"Which structure controls what enters and leaves the cell?",a:["Cell membrane","Cell wall","Nucleus","Cytoplasm"],c:0,e:"The selectively permeable cell membrane regulates movement into and out of the cell."},
+{t:"Cells & Organelles",q:"Which structures are found in plant cells but not typical animal cells?",a:["Nucleus and ribosomes","Cell wall and chloroplasts","Mitochondria and membrane","Cytoplasm and DNA"],c:1,e:"Plant cells have a cellulose cell wall and chloroplasts; animal cells generally do not."},
+{t:"Membrane Transport",q:"What is diffusion?",a:["Movement from low to high concentration using energy","Movement from high to low concentration","Movement of water only","Engulfing large particles"],c:1,e:"Diffusion is the net movement of particles down their concentration gradient, from high to low."},
+{t:"Membrane Transport",q:"Osmosis is the movement of what?",a:["Glucose","Proteins","Water","Oxygen only"],c:2,e:"Osmosis is the diffusion of water across a selectively permeable membrane."},
+{t:"Membrane Transport",q:"Which type of transport requires cellular energy (ATP)?",a:["Simple diffusion","Osmosis","Active transport","Facilitated diffusion"],c:2,e:"Active transport uses energy to move substances against their concentration gradient."},
+{t:"Membrane Transport",q:"In facilitated diffusion, substances move:",a:["Through transport proteins from high to low concentration","From low to high using ATP","By the cell splitting in two","Only out of the nucleus"],c:0,e:"Facilitated diffusion is passive: transport proteins help substances move down their concentration gradient."},
+{t:"Membrane Transport",q:"A cell placed in a hypotonic solution will generally:",a:["Lose water and shrink","Gain water and swell","Stay exactly the same in all cases","Stop all transport"],c:1,e:"A hypotonic solution has a lower solute concentration outside the cell, so water tends to move into the cell."},
+{t:"Cellular Energy",q:"What are the main reactants of photosynthesis?",a:["Glucose and oxygen","Carbon dioxide and water, using light energy","ATP and proteins","Oxygen and water"],c:1,e:"Photosynthesis uses carbon dioxide and water plus light energy to produce glucose and oxygen."},
+{t:"Cellular Energy",q:"Where does photosynthesis take place?",a:["Mitochondria","Ribosomes","Chloroplasts","Nucleus"],c:2,e:"Photosynthesis occurs in chloroplasts, which contain chlorophyll."},
+{t:"Cellular Energy",q:"What are the main products of cellular respiration?",a:["Glucose and carbon dioxide","Oxygen and water only","Carbon dioxide, water, and ATP","Sunlight and glucose"],c:2,e:"Cellular respiration breaks down glucose using oxygen and releases carbon dioxide, water, and usable ATP."},
+{t:"Cellular Energy",q:"What is ATP?",a:["The cell's main usable energy-carrying molecule","A type of DNA","A plant pigment","An enzyme that digests food"],c:0,e:"ATP stores and transfers energy that cells can use for many activities."},
+{t:"Cell Reproduction",q:"What is the correct order of the stages of mitosis?",a:["PMAT: prophase, metaphase, anaphase, telophase","PMAT: prophase, meiosis, anaphase, telophase","Metaphase, prophase, telophase, anaphase","Interphase, cytokinesis, meiosis, prophase"],c:0,e:"Mitosis proceeds through prophase, metaphase, anaphase, and telophase (PMAT)."},
+{t:"Cell Reproduction",q:"During which stage do chromosomes line up in the middle of the cell?",a:["Prophase","Metaphase","Anaphase","Telophase"],c:1,e:"During metaphase, chromosomes line up at the cell's equator."},
+{t:"Cell Reproduction",q:"What is the main purpose of mitosis?",a:["Make four genetically varied gametes","Make two genetically identical daughter cells","Reduce chromosome number by half","Make ATP"],c:1,e:"Mitosis supports growth and repair by producing two genetically identical daughter cells."},
+{t:"Cell Reproduction",q:"How many cells are typically produced by meiosis from one starting cell?",a:["One","Two","Four","Eight"],c:2,e:"Meiosis involves two divisions and typically produces four haploid cells."},
+{t:"Cell Reproduction",q:"What is crossing over?",a:["DNA replication before mitosis","Exchange of DNA between homologous chromosomes during meiosis","The splitting of the cytoplasm","A type of active transport"],c:1,e:"Crossing over occurs in prophase I of meiosis and increases genetic variation."},
+{t:"Plant Organization",q:"What is a major function of plant roots?",a:["Absorb water and minerals and anchor the plant","Make seeds in every plant","Carry out most photosynthesis","Release oxygen through stomata"],c:0,e:"Roots anchor plants and absorb water and dissolved minerals from the soil."},
+{t:"Plant Organization",q:"Which plant tissue transports water and minerals from roots upward?",a:["Phloem","Xylem","Epidermis","Stomata"],c:1,e:"Xylem transports water and minerals, mainly from roots toward stems and leaves."},
+{t:"Plant Organization",q:"What does phloem transport?",a:["Water only","Sugars produced by photosynthesis","Oxygen into roots","Minerals out of soil"],c:1,e:"Phloem moves sugars and other organic nutrients around the plant."},
+{t:"Plant Organization",q:"What are stomata?",a:["Roots that absorb minerals","Tiny openings in leaves for gas exchange","Tubes that carry sugar","Cells that make seeds"],c:1,e:"Stomata are pores that allow gases such as carbon dioxide and oxygen to move in and out; water vapor also exits."},
+{t:"DNA Replication",q:"What does DNA replication produce?",a:["One RNA strand","Two DNA molecules, each with one original strand and one new strand","Four proteins","Two identical cells immediately"],c:1,e:"DNA replication is semiconservative: each new DNA molecule contains one original strand and one newly made strand."},
+{t:"DNA Replication",q:"Which enzyme unwinds and separates the DNA double helix?",a:["DNA polymerase","Helicase","RNA polymerase","Amylase"],c:1,e:"Helicase breaks the hydrogen bonds between base pairs to separate the DNA strands."},
+{t:"DNA Replication",q:"Which enzyme adds complementary DNA nucleotides to build a new strand?",a:["DNA polymerase","Lipase","Ligase in translation","Pepsin"],c:0,e:"DNA polymerase adds complementary nucleotides to the growing DNA strand and helps proofread."},
+{t:"DNA Replication",q:"Which DNA base pairs with adenine (A)?",a:["Cytosine (C)","Guanine (G)","Thymine (T)","Uracil (U)"],c:2,e:"In DNA, adenine pairs with thymine; cytosine pairs with guanine (A–T and C–G)."},
+{t:"Protein Synthesis",q:"What are the two main stages of protein synthesis?",a:["Replication and mitosis","Transcription and translation","Diffusion and osmosis","Photosynthesis and respiration"],c:1,e:"Transcription makes an RNA copy of a gene; translation uses the mRNA instructions to assemble a protein."},
+{t:"Protein Synthesis",q:"Where does transcription occur in a eukaryotic cell?",a:["Nucleus","Ribosome","Cell membrane","Mitochondrial matrix only"],c:0,e:"In eukaryotic cells, transcription takes place in the nucleus, where DNA is located."},
+{t:"Protein Synthesis",q:"What molecule carries the copied genetic message from DNA to a ribosome?",a:["tRNA","mRNA","ATP","Lipid"],c:1,e:"Messenger RNA (mRNA) carries the genetic instructions from DNA to the ribosome."},
+{t:"Protein Synthesis",q:"Where does translation take place?",a:["At ribosomes","Inside the DNA double helix","Only in the nucleus","In the cell wall"],c:0,e:"Ribosomes read mRNA codons and link amino acids together during translation."},
+{t:"Protein Synthesis",q:"What does a codon represent?",a:["A group of three mRNA bases that specifies an amino acid or stop signal","One whole chromosome","A type of enzyme","A pair of DNA strands"],c:0,e:"Each codon is a sequence of three mRNA nucleotides that codes for an amino acid or a stop signal."},
+{t:"Protein Synthesis",q:"What is the usual start codon on mRNA?",a:["UAA","AUG","UGA","UAG"],c:1,e:"AUG is the usual start codon and codes for the amino acid methionine."},
+{t:"Protein Synthesis",q:"What is the job of tRNA during translation?",a:["Copy DNA in the nucleus","Bring amino acids to the ribosome using its anticodon","Unwind the DNA helix","Make glucose"],c:1,e:"Transfer RNA carries a specific amino acid and uses its anticodon to pair with an mRNA codon."},
+{t:"Protein Synthesis",q:"If a DNA template triplet is TAC, what mRNA codon is made?",a:["TAC","ATG","AUG","UAC"],c:2,e:"RNA pairing with the DNA template is T→A, A→U, and C→G, giving AUG."},
+{t:"Protein Synthesis",q:"Which set contains the three mRNA stop codons?",a:["AUG, UGG, UUU","UAA, UAG, UGA","TAA, TAG, TGA","AAA, CCC, GGG"],c:1,e:"UAA, UAG, and UGA are stop codons that signal the end of translation."}
+];
+const topics = Array.from(new Set(bank.map(x=>x.t)));
+let selected=topics[0], current=[], index=0, score=0, missed=[], lastMode="topic", answered=false, lastRun=[];
+const $=id=>document.getElementById(id);
+function shuffle(arr){let a=arr.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderTopics(){$("topics").innerHTML="";topics.forEach((t,i)=>{let b=document.createElement("button");b.className="topic"+(selected===t?" active":"");b.innerHTML="<b>"+t+"</b><small>"+bank.filter(q=>q.t===t).length+" questions</small>";b.onclick=()=>{selected=t;renderTopics()};$("topics").appendChild(b)})}
+function begin(mode){lastMode=mode;let source=mode==="mixed"?bank:mode==="missed"?missed:bank.filter(q=>q.t===selected);current=shuffle(source);index=0;score=0;answered=false;$("setup").classList.add("hidden");$("results").classList.add("hidden");$("quiz").classList.remove("hidden");$("quiz-name").textContent=mode==="mixed"?"FULL MIXED EXAM":mode==="missed"?"MISSED QUESTION REVIEW":selected.toUpperCase();renderQuestion();window.scrollTo({top:0,behavior:"smooth"})}
+function renderQuestion(){let q=current[index];answered=false;$("counter").textContent="Question "+(index+1)+" of "+current.length;$("bar").style.width=(index/current.length*100)+"%";$("q-topic").textContent=q.t;$("question").textContent=q.q;$("answers").innerHTML="";$("feedback").className="feedback hidden";$("next").disabled=true;$("next").textContent=index===current.length-1?"See results":"Next question";q.a.forEach((a,i)=>{let b=document.createElement("button");b.className="answer";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+a+'</span>';b.onclick=()=>choose(i);$("answers").appendChild(b)})}
+function choose(choice){if(answered)return;answered=true;let q=current[index],correct=choice===q.c;if(correct)score++;else missed.push(q);Array.from($("answers").children).forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});$("feedback").className="feedback "+(correct?"good":"bad");$("feedback").innerHTML="<strong>"+(correct?"Correct!":"Not quite — the correct answer is "+String.fromCharCode(65+q.c)+".")+"</strong>"+q.e;$("next").disabled=false}
+function finish(){lastRun=current.slice();$("quiz").classList.add("hidden");$("results").classList.remove("hidden");let pct=Math.round(score/current.length*100);$("score").textContent=pct+"%";$("result-title").textContent=pct>=90?"Excellent work!":pct>=75?"Good progress!":pct>=60?"Keep building your skills.":"Time for a focused review."; $("result-detail").textContent="You got "+score+" out of "+current.length+" questions correct. "+(current.length-score)+" missed."; $("review").classList.add("hidden");$("missed").disabled=missed.length===0;$("missed").textContent="Review missed ("+missed.length+")";window.scrollTo({top:0,behavior:"smooth"})}
+function showReview(){let wrap=$("review");wrap.innerHTML="<h2>Answer review</h2>";let seen=new Set();let wrong=lastRun.filter(q=>missed.includes(q));if(!wrong.length){wrap.innerHTML+="<p class='muted'>No missed questions in this attempt. Great job!</p>"}else wrong.forEach(q=>{if(seen.has(q.q))return;seen.add(q.q);let d=document.createElement("div");d.className="review-item";d.innerHTML="<b>"+q.q+"</b><p>Correct answer: "+q.a[q.c]+"</p><p>"+q.e+"</p>";wrap.appendChild(d)});wrap.classList.remove("hidden")}
+$("start").onclick=()=>begin("topic");$("mixed").onclick=()=>begin("mixed");$("missed").onclick=()=>begin("missed");$("next").onclick=()=>{if(index<current.length-1){index++;renderQuestion()}else finish()};$("quit").onclick=()=>{$("quiz").classList.add("hidden");$("setup").classList.remove("hidden")};$("retry").onclick=()=>begin(lastMode==="missed"?"missed":lastMode);$("result-review").onclick=showReview;$("home").onclick=()=>{$("results").classList.add("hidden");$("setup").classList.remove("hidden");renderTopics();window.scrollTo({top:0,behavior:"smooth"})};
+renderTopics();$("missed").disabled=true;
+</script>
+</body>
+</html>
